@@ -1,0 +1,12 @@
+@echo off
+
+:: 获取当前脚本所在目录
+set "SCRIPT_DIR=%~dp0"
+echo %SCRIPT_DIR%
+
+:: 添加 uv 子目录到 PATH（不加结尾反斜杠）
+set "PATH=%SCRIPT_DIR%uv;%PATH%"
+
+uv run src\{{project_name}}\main.py --log-level DEBUG
+
+pause
